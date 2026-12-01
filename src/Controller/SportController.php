@@ -8,6 +8,10 @@ use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Form\SportType; 
+use Cocur\Slugify\SlugifyInterface; 
+use Doctrine\ORM\EntityManagerInterface; 
+use Symfony\Component\HttpFoundation\Request;
 
 #[Route('/sport')]
 final class SportController extends AbstractController
@@ -40,20 +44,39 @@ final class SportController extends AbstractController
     }
 
     #[Route('/new', name: 'app_sport_new', methods: ['GET', 'POST'])]
-    public function new(): Response
+    public function new(Request $request, EntityManagerInterface $em, SlugifyInterface $slugify): Response
     {
-        return new Response("Création d'un sport");
+        $sport = new Sport();
+        $sport->setCreatedAt(new \DateTimeImmutable());
+        $form = $this->createForm(SportType::class, $sport);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $sport->setSlug($slugify->slugify($sport->getDescription()));
+            $em->persist($sport);
+            $em->flush();
+            return $this->redirectToRoute('app_sport_index');
+        }
+        return $this->render('sport/new.html.twig', ['form' => $form]);
     }
 
     #[Route('/{id}/edit', name: 'app_sport_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
-    public function edit(int $id): Response
+    public function edit(Request $request, Sport $sport, EntityManagerInterface $em, SlugifyInterface $slugify): Response
     {
-        return new Response("Mise à jour d'un sport");
+        $form = $this->createForm(SportType::class, $sport);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $sport->setSlug($slugify->slugify($sport->getDescription()));
+            $em->flush();
+            return $this->redirectToRoute('app_sport_show', ['id' => $sport->getId()]);
+        }
+        return $this->render('sport/edit.html.twig', ['sport' => $sport, 'form' => $form]);
     }
 
-    #[Route('/{id}/delete', name: 'app_sport_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
-    public function delete(int $id): Response
+    #[Route('/{id}/delete', name: 'app_sport_delete', requirements: ['id' => '\d+'])]
+    public function delete(Sport $sport, EntityManagerInterface $em): Response
     {
-        return new Response("Suppression d'un sport");
+        $em->remove($sport);
+        $em->flush();
+        return $this->redirectToRoute('app_sport_index');
     }
 }
