@@ -9,9 +9,14 @@ use App\Entity\Sport;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Faker\Factory;
+use Cocur\Slugify\SlugifyInterface;
 
 class AppFixtures extends Fixture
 {
+        // Service du bundle slugify, injecté automatiquement (autowiring)
+    public function __construct(private SlugifyInterface $slugify)
+    {
+    }
     public function load(ObjectManager $manager): void
     {
         // Initialisation de Faker en français
@@ -33,7 +38,10 @@ class AppFixtures extends Fixture
             $sport = new Sport();
             $sport->setNom($faker->unique()->words(2, true));
             $sport->setLogo('https://picsum.photos/200?image=' . $faker->numberBetween(100, 300));
-            $sport->setDescription($faker->text(200));
+                        $description = $faker->text(200);
+            $sport->setDescription($description);
+            // Slug généré à partir de la description
+            $sport->setSlug($this->slugify->slugify($description));
             $sport->setCreatedAt(\DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-2 years', 'now')));
             
             // Tirage au sort d'une famille parmi les 10 créées

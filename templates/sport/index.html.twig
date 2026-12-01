@@ -3,26 +3,42 @@
 {% block title %}Liste des sports{% endblock %}
 
 {% block body %}
-    <h1>Liste des sports</h1>
+<div class="container">
+    <h1 class="text-primary">Liste des Sports</h1>
+    <h5 class="text-primary">{{ sports|length }} sport(s) trouvé(s)</h5>
 
-    <table class="table" border="1">
+    <a href="{{ path('app_sport_new') }}" class="btn btn-primary mb-3">Ajouter un sport</a>
+
+    <table class="table table-striped text-center align-middle">
         <thead>
             <tr>
-                <th>Id</th>
+                <th>ID</th>
+                <th>Nb Athlètes</th>
                 <th>Nom</th>
+                <th>Description</th>
+                <th>Famille de sport</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
         {% for sport in sports %}
             <tr>
                 <td>{{ sport.id }}</td>
+                <td>{{ sport.athletes|length }}</td>
                 <td>{{ sport.nom }}</td>
+                <td><a href="{{ path('app_sport_show_slug', {'slug': sport.slug}) }}">{{ sport.description }}</a></td>
+                <td>{{ sport.famille ? sport.famille.nom : '-' }}</td>
+                <td>
+                    <a href="{{ path('app_sport_show', {'id': sport.id}) }}" class="btn btn-sm btn-info">Voir</a>
+                    <a href="{{ path('app_sport_edit', {'id': sport.id}) }}" class="btn btn-sm btn-warning">Modifier</a>
+                </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="2">Aucun sport trouvé</td>
+                <td colspan="6">Aucun sport trouvé</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
+</div>
 {% endblock %}

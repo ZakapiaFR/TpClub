@@ -27,6 +27,10 @@ class Sport
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $createdAt = null;
 
+    // Slug (version "URL-friendly" de la description) utilisé dans /sport/slug/{slug}
+    #[ORM\Column(length: 255)]
+    private ?string $slug = null;
+
     /**
      * @var Collection<int, Athlete>
      */
@@ -117,6 +121,18 @@ class Sport
         if ($this->athletes->removeElement($athlete)) {
             $athlete->removeSport($this);
         }
+
+        return $this;
+    }
+
+        public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): static
+    {
+        $this->slug = $slug;
 
         return $this;
     }
