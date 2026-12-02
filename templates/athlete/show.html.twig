@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Athlete{% endblock %}
+
+{% block body %}
+    <h1>Athlete</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ athlete.id }}</td>
+            </tr>
+            <tr>
+                <th>Nom</th>
+                <td>{{ athlete.nom }}</td>
+            </tr>
+            <tr>
+                <th>Prenom</th>
+                <td>{{ athlete.prenom }}</td>
+            </tr>
+            <tr>
+                <th>Dtn</th>
+                <td>{{ athlete.dtn ? athlete.dtn|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Sexe</th>
+                <td>{{ athlete.sexe }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ athlete.createdAt ? athlete.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ athlete.updatedAt ? athlete.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{ athlete.email }}</td>
+            </tr>
+            <tr>
+                <th>Tph</th>
+                <td>{{ athlete.tph }}</td>
+            </tr>
+            <tr>
+                <th>Nationalite</th>
+                <td>{{ athlete.nationalite }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_athlete_index') }}">back to list</a>
+
+    <a href="{{ path('app_athlete_edit', {'id': athlete.id}) }}">edit</a>
+
+    {{ include('athlete/_delete_form.html.twig') }}
+{% endblock %}

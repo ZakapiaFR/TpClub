@@ -9,20 +9,19 @@
     <table class="table table-striped">
         <tbody>
             <tr><th>Nom</th><td>{{ sport.nom }}</td></tr>
+            <tr><th>Logo</th><td><img src="{{ sport.logo }}" alt="Logo de {{ sport.nom }}" width="100"></td></tr>
             <tr><th>Description</th><td>{{ sport.description }}</td></tr>
             <tr><th>Famille</th><td>{{ sport.famille ? sport.famille.nom : '-' }}</td></tr>
             <tr><th>Date de création</th><td>{{ sport.createdAt|date('d/m/Y') }}</td></tr>
         </tbody>
     </table>
 
+    {% if sport.athletes|length > 0 %}
     <h2 class="text-primary mt-5">Liste des Athlètes associés à ce sport</h2>
     <table class="table">
         <thead>
             <tr>
-                <th>Nom Athlète</th>
-                <th>Prénom Athlète</th>
-                <th>Date de Naissance Athlète</th>
-                <th>Sexe Athlète</th>
+                <th>Nom</th><th>Prénom</th><th>Date de Naissance</th><th>Sexe</th><th>Image</th>
             </tr>
         </thead>
         <tbody>
@@ -32,13 +31,19 @@
                 <td>{{ athlete.prenom }}</td>
                 <td>{{ athlete.dtn ? athlete.dtn|date('d/m/Y') : '-' }}</td>
                 <td>{{ athlete.sexe == 'M' ? 'Masculin' : 'Féminin' }}</td>
+                <td>
+                    {% if athlete.profil and athlete.profil.image %}
+                        <img src="{{ athlete.profil.image }}" alt="Photo de {{ athlete.nom }}" width="40">
+                    {% else %}Aucune image{% endif %}
+                </td>
             </tr>
-        {% else %}
-            <tr><td colspan="4">Aucun athlète pour ce sport</td></tr>
         {% endfor %}
         </tbody>
     </table>
-
+{% else %}
+    <h2 class="text-primary mt-5">Aucun athlète associé</h2>
+{% endif %}
+    <a href="{{ path('app_sport_edit', {'id': sport.id}) }}" class="btn btn-primary">Modifier</a>
     <a href="{{ path('app_sport_index') }}" class="btn btn-secondary">Retour à la liste</a>
 </div>
 {% endblock %}

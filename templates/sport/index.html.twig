@@ -15,6 +15,7 @@
                 <th>ID</th>
                 <th>Nb Athlètes</th>
                 <th>Nom</th>
+                <th>Image</th>
                 <th>Description</th>
                 <th>Famille de sport</th>
                 <th>Actions</th>
@@ -26,6 +27,7 @@
                 <td>{{ sport.id }}</td>
                 <td>{{ sport.athletes|length }}</td>
                 <td>{{ sport.nom }}</td>
+                <td><img src="{{ sport.logo }}" alt="Logo de {{ sport.nom }}" width="50" height="50"></td>
                 <td><a href="{{ path('app_sport_show_slug', {'slug': sport.slug}) }}">{{ sport.description }}</a></td>
                 <td>{{ sport.famille ? sport.famille.nom : '-' }}</td>
                 <td>
@@ -35,7 +37,7 @@
             </tr>
         {% else %}
             <tr>
-                <td colspan="6">Aucun sport trouvé</td>
+                <td colspan="7">Aucun sport trouvé</td>
             </tr>
         {% endfor %}
         </tbody>
