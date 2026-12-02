@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau sport{% endblock %}
+
+{% block body %}
+<div class="container">
+    <h1 class="text-primary">Créer un nouveau Sport</h1>
+
+    {{ include('sport/_form.html.twig', {'button_label': 'Sauver'}) }}
+
+    <a href="{{ path('app_sport_index') }}" class="btn btn-secondary mt-2">Retour à la liste</a>
+</div>
+{% endblock %}
