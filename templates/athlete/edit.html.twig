@@ -1,13 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Athlete{% endblock %}
+{% block title %}Modifier l'Athlète{% endblock %}
 
 {% block body %}
-    <h1>Edit Athlete</h1>
+    <h1>Modifier l'Athlète</h1>
 
-    {{ include('athlete/_form.html.twig', {'button_label': 'Update'}) }}
+    {{ include('athlete/_form.html.twig', {'button_label': 'Enregistrer'}) }}
 
-    <a href="{{ path('app_athlete_index') }}">back to list</a>
+    <a href="{{ path('app_athlete_index') }}">Retour à la liste</a>
 
     {{ include('athlete/_delete_form.html.twig') }}
 {% endblock %}

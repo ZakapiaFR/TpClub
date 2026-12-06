@@ -8,7 +8,7 @@
 
     <table class="table table-striped">
         <tbody>
-            <td><a href="{{ path('app_athlete_show', {'id': athlete.id}) }}">{{ athlete.nom }}</a></td>
+            <tr><th>Nom</th><td>{{ sport.nom }}</td></tr>
             <tr><th>Logo</th><td><img src="{{ sport.logo }}" alt="Logo de {{ sport.nom }}" width="100"></td></tr>
             <tr><th>Description</th><td>{{ sport.description }}</td></tr>
             <tr><th>Famille</th><td>{{ sport.famille ? sport.famille.nom : '-' }}</td></tr>
@@ -27,7 +27,7 @@
         <tbody>
         {% for athlete in sport.athletes %}
             <tr>
-                <td>{{ athlete.nom }}</td>
+                <td><a href="{{ path('app_athlete_show', {'id': athlete.id}) }}">{{ athlete.nom }}</a></td>
                 <td>{{ athlete.prenom }}</td>
                 <td>{{ athlete.dtn ? athlete.dtn|date('d/m/Y') : '-' }}</td>
                 <td>{{ athlete.sexe == 'M' ? 'Masculin' : 'Féminin' }}</td>

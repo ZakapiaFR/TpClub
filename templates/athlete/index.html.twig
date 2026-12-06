@@ -1,24 +1,24 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Athlete index{% endblock %}
+{% block title %}Liste Des Athlètes{% endblock %}
 
 {% block body %}
-    <h1>Athlete index</h1>
+    <h1>Liste Des Athlètes</h1>
 
     <table class="table">
         <thead>
             <tr>
                 <th>Id</th>
                 <th>Nom</th>
-                <th>Prenom</th>
-                <th>Dtn</th>
+                <th>Prénom</th>
+                <th>Date de naissance</th>
                 <th>Sexe</th>
                 <th>CreatedAt</th>
                 <th>UpdatedAt</th>
                 <th>Email</th>
-                <th>Tph</th>
-                <th>Nationalite</th>
-                <th>actions</th>
+                <th>Téléphone</th>
+                <th>Nationalité</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -35,17 +35,17 @@
                 <td>{{ athlete.tph }}</td>
                 <td>{{ athlete.nationalite }}</td>
                 <td>
-                    <a href="{{ path('app_athlete_show', {'id': athlete.id}) }}">show</a>
-                    <a href="{{ path('app_athlete_edit', {'id': athlete.id}) }}">edit</a>
+                    <a href="{{ path('app_athlete_show', {'id': athlete.id}) }}">Voir</a>
+                    <a href="{{ path('app_athlete_edit', {'id': athlete.id}) }}">Modifier</a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="11">no records found</td>
+                <td colspan="11"Aucun athlète trouvé</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_athlete_new') }}">Create new</a>
+    <a href="{{ path('app_athlete_new') }}">CAjouter un athlète</a>
 {% endblock %}

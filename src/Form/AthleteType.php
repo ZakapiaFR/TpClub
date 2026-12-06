@@ -3,7 +3,6 @@
 namespace App\Form;
 
 use App\Entity\Athlete;
-use App\Entity\Profil;
 use App\Entity\Sport;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
@@ -26,7 +25,6 @@ class AthleteType extends AbstractType
         ->add('email', EmailType::class, ['label' => 'Email', 'required' => false])
         ->add('tph', TextType::class, ['label' => 'Téléphone', 'required' => false])
         ->add('nationalite', TextType::class, ['label' => 'Nationalité', 'required' => false])
-        ->add('profil', EntityType::class, ['class' => Profil::class, 'choice_label' => 'description', 'label' => 'Profil', 'required' => false])
         ->add('sport', EntityType::class, ['class' => Sport::class, 'choice_label' => 'nom', 'label' => 'Sports pratiqués', 'multiple' => true, 'expanded' => true, 'required' => false]);
     }
 
