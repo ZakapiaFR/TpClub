@@ -8,7 +8,7 @@
 
     <table class="table table-striped">
         <tbody>
-            <tr><th>Nom</th><td>{{ sport.nom }}</td></tr>
+            <td><a href="{{ path('app_athlete_show', {'id': athlete.id}) }}">{{ athlete.nom }}</a></td>
             <tr><th>Logo</th><td><img src="{{ sport.logo }}" alt="Logo de {{ sport.nom }}" width="100"></td></tr>
             <tr><th>Description</th><td>{{ sport.description }}</td></tr>
             <tr><th>Famille</th><td>{{ sport.famille ? sport.famille.nom : '-' }}</td></tr>

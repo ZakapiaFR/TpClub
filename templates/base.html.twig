@@ -29,8 +29,10 @@
             </div>
         </nav>
         {# Contenu principal avec espacement Bootstrap #}
-        <main class="flex-grow-1 bg-white">
-            <div class="py-4"> {% block body %}{% endblock %} </div>
+        <main class="flex-grow-1 bg-light px-3">
+            <div class="container-fluid bg-white py-4 h-100 border-start border-end">
+                {% block body %}{% endblock %}
+            </div>
         </main>
         {# Footer Bootstrap simplifié #}
         <footer class="bg-dark text-white py-2 mt-auto">
