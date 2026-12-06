@@ -1,11 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Créer un nouvel Athlèt{% endblock %}
+{% block title %}Créer un nouvel Athlète{% endblock %}
 
 {% block body %}
     <h1>Créer un nouvel Athlète</h1>
 
-    {{ include('athlete/_form.html.twig') {'button_label': 'Sauver'} }}
+    {{ include('athlete/_form.html.twig', {'button_label': 'Sauver'}) }}
 
     <a href="{{ path('app_athlete_index') }}">Retour à la liste</a>
 {% endblock %}

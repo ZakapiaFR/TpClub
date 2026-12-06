@@ -35,7 +35,7 @@ final class AthleteController extends AbstractController
             $entityManager->persist($athlete);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_athlete_show', ['id' => $athlete->getId()], Response::HTTP_SEE_OTHER);;
+            return $this->redirectToRoute('app_athlete_show', ['id' => $athlete->getId()], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('athlete/new.html.twig', [
