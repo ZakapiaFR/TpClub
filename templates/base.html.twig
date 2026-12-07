@@ -24,7 +24,14 @@
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item"> <a class="nav-link" href="{{ path('app_athlete_index') }}">Athletes</a> </li>
                         <li class="nav-item"> <a class="nav-link" href="{{ path('app_sport_index') }}">Sports</a> </li>
+                        {% if app.user %}
+                            <li class="nav-item"> <a class="nav-link" href="{{ path('???') }}">Déconnexion</a> </li>
+                        {% else %}
+                            <li class="nav-item"> <a class="nav-link" href="{{ path('???') }}">S'inscrire</a> </li>
+                            <li class="nav-item"> <a class="nav-link" href="{{ path('???') }}">Connexion</a> </li>
+                        {% endif %}
                     </ul>
+                    
                 </div>
             </div>
         </nav>
