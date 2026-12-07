@@ -38,7 +38,7 @@ class AppFixtures extends Fixture
             $sport = new Sport();
             $sport->setNom($faker->unique()->words(2, true));
             $sport->setLogo('https://picsum.photos/200?image=' . $faker->numberBetween(100, 300));
-                        $description = $faker->text(200);
+                        $description = $faker->realTextBetween(5, 60);
             $sport->setDescription($description);
             // Slug généré à partir de la description
             $sport->setSlug($this->slugify->slugify($description));

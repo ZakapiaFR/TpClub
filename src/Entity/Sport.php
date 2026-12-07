@@ -6,6 +6,7 @@ use App\Repository\SportRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: SportRepository::class)]
 class Sport
@@ -22,6 +23,13 @@ class Sport
     private ?string $logo = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\NotBlank(message: 'La description est obligatoire')]
+    #[Assert\Length(
+        min: 5,
+        max: 60,
+        minMessage: 'Ta description est trop courte',
+        maxMessage: 'Ta description est trop longue',
+    )]
     private ?string $description = null;
 
     #[ORM\Column(nullable: true)]

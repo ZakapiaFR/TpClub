@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: AthleteRepository::class)]
 class Athlete
@@ -23,6 +24,8 @@ class Athlete
     private ?string $prenom = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[Assert\GreaterThan('1910-01-01', message: 'La date doit être supérieure au 01/01/1910')]
+    #[Assert\LessThanOrEqual('-8 years', message: 'L athlète doit avoir au moins 8 ans')]
     private ?\DateTime $dtn = null;
 
     #[ORM\Column(length: 255, nullable: true)]

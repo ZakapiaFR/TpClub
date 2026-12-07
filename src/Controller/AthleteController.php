@@ -34,7 +34,7 @@ final class AthleteController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($athlete);
             $entityManager->flush();
-
+            $this->addFlash('success', 'L\'athlete ' . $athlete->getNom() .' '. $athlete->getPrenom() . ' a bien été créé');
             return $this->redirectToRoute('app_athlete_show', ['id' => $athlete->getId()], Response::HTTP_SEE_OTHER);
         }
 
@@ -61,7 +61,7 @@ final class AthleteController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $athlete->setUpdatedAt(new \DateTimeImmutable());
             $entityManager->flush();
-
+            $this->addFlash('success', 'L\'athlete ' . $athlete->getNom() .' '. $athlete->getPrenom() . ' a bien été modifié');
             return $this->redirectToRoute('app_athlete_show', ['id' => $athlete->getId()], Response::HTTP_SEE_OTHER);
         }
 
@@ -78,6 +78,7 @@ final class AthleteController extends AbstractController
             $entityManager->remove($athlete);
             $entityManager->flush();
         }
+        $this->addFlash('success', 'L\'athlete ' . $athlete->getNom() .' '. $athlete->getPrenom() . ' a bien été supprimé');
 
         return $this->redirectToRoute('app_athlete_index', [], Response::HTTP_SEE_OTHER);
     }

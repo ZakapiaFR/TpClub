@@ -54,6 +54,7 @@ final class SportController extends AbstractController
             $sport->setSlug($slugify->slugify($sport->getDescription()));
             $em->persist($sport);
             $em->flush();
+            $this->addFlash('success', 'Le sport ' . $sport->getNom() . ' a bien été créé');
             return $this->redirectToRoute('app_sport_index');
         }
         return $this->render('sport/new.html.twig', ['form' => $form]);
@@ -67,6 +68,7 @@ final class SportController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $sport->setSlug($slugify->slugify($sport->getDescription()));
             $em->flush();
+            $this->addFlash('success', 'Le sport ' . $sport->getNom() . ' a bien été modifié');
             return $this->redirectToRoute('app_sport_show', ['id' => $sport->getId()]);
         }
         return $this->render('sport/edit.html.twig', ['sport' => $sport, 'form' => $form]);
@@ -77,6 +79,7 @@ final class SportController extends AbstractController
     {
         $em->remove($sport);
         $em->flush();
+        $this->addFlash('success', 'Le sport ' . $sport->getNom() . ' a bien été supprimé');
         return $this->redirectToRoute('app_sport_index');
     }
 }
