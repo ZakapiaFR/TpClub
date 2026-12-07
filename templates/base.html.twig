@@ -25,10 +25,10 @@
                         <li class="nav-item"> <a class="nav-link" href="{{ path('app_athlete_index') }}">Athletes</a> </li>
                         <li class="nav-item"> <a class="nav-link" href="{{ path('app_sport_index') }}">Sports</a> </li>
                         {% if app.user %}
-                            <li class="nav-item"> <a class="nav-link" href="{{ path('???') }}">Déconnexion</a> </li>
+                            <li class="nav-item"> <a class="nav-link" href="{{ path('app_logout') }}">Déconnexion</a> </li>
                         {% else %}
-                            <li class="nav-item"> <a class="nav-link" href="{{ path('???') }}">S'inscrire</a> </li>
-                            <li class="nav-item"> <a class="nav-link" href="{{ path('???') }}">Connexion</a> </li>
+                            <li class="nav-item"> <a class="nav-link" href="{{ path('app_register') }}">S'inscrire</a> </li>
+                            <li class="nav-item"> <a class="nav-link" href="{{ path('app_login') }}">Connexion</a> </li>
                         {% endif %}
                     </ul>
                     

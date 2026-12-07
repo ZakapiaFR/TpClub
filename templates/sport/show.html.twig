@@ -43,7 +43,9 @@
 {% else %}
     <h2 class="text-primary mt-5">Aucun athlète associé</h2>
 {% endif %}
+{% if is_granted('ROLE_USER') %}
     <a href="{{ path('app_sport_edit', {'id': sport.id}) }}" class="btn btn-primary">Modifier</a>
+{% endif %}
     <a href="{{ path('app_sport_index') }}" class="btn btn-secondary">Retour à la liste</a>
 </div>
 {% endblock %}

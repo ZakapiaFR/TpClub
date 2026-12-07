@@ -36,7 +36,9 @@
                 <td>{{ athlete.nationalite }}</td>
                 <td>
                     <a href="{{ path('app_athlete_show', {'id': athlete.id}) }}">Voir</a>
+                    {% if is_granted('ROLE_USER') %}
                     <a href="{{ path('app_athlete_edit', {'id': athlete.id}) }}">Modifier</a>
+                    {% endif %}
                 </td>
             </tr>
         {% else %}
@@ -46,6 +48,7 @@
         {% endfor %}
         </tbody>
     </table>
-
+    {% if is_granted('ROLE_USER') %}
     <a href="{{ path('app_athlete_new') }}">Ajouter un athlète</a>
+    {% endif %}
 {% endblock %}

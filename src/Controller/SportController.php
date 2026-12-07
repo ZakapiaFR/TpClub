@@ -12,6 +12,7 @@ use App\Form\SportType;
 use Cocur\Slugify\SlugifyInterface; 
 use Doctrine\ORM\EntityManagerInterface; 
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/sport')]
 final class SportController extends AbstractController
@@ -42,7 +43,7 @@ final class SportController extends AbstractController
             'sport' => $sport,
         ]);
     }
-
+    #[IsGranted('ROLE_USER')]
     #[Route('/new', name: 'app_sport_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $em, SlugifyInterface $slugify): Response
     {
@@ -59,7 +60,7 @@ final class SportController extends AbstractController
         }
         return $this->render('sport/new.html.twig', ['form' => $form]);
     }
-
+    #[IsGranted('ROLE_USER')]
     #[Route('/{id}/edit', name: 'app_sport_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     public function edit(Request $request, Sport $sport, EntityManagerInterface $em, SlugifyInterface $slugify): Response
     {
@@ -73,7 +74,7 @@ final class SportController extends AbstractController
         }
         return $this->render('sport/edit.html.twig', ['sport' => $sport, 'form' => $form]);
     }
-
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/{id}/delete', name: 'app_sport_delete', requirements: ['id' => '\d+'])]
     public function delete(Sport $sport, EntityManagerInterface $em): Response
     {
